@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>男女差データベース ― 差が大きい順に見る日本の男女格差</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arai-sarai-data.github.io/danjo-sa/">
+<meta property="og:title" content="男女差データベース ― 差が大きい順に見る日本の男女格差">
+<meta name="description" content="公的統計から男女差を「何倍か」という一つの物差しで比べ、差が大きい順に並べたデータベース。">
+<meta property="og:description" content="公的統計から男女差を「何倍か」という一つの物差しで比べ、差が大きい順に並べたデータベース。">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2; --card:#fff; --ink:#1d1d1b; --sub:#5f5e58; --line:#e4e2da;
+  --m:#2f6f8f; --f:#c8662b; --mbg:#e3eef3; --fbg:#f8e8dd; --accent:#1d1d1b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+header h1{font-size:clamp(26px,4.4vw,42px);line-height:1.2;margin:0 0 8px;font-weight:900;letter-spacing:-.01em}
+header p{margin:0;color:var(--sub);font-size:15px}
+.legend{display:flex;gap:16px;margin-top:14px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+h2{font-size:20px;margin:40px 0 4px;font-weight:900}
+.h2sub{color:var(--sub);font-size:13px;margin:0 0 14px}
+
+/* buzz cards */
+.buzz{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.bc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:6px}
+.bc .big{font-size:40px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.bc .big small{font-size:16px;font-weight:700;margin-left:2px}
+.bc .hl{font-weight:700;font-size:15px;line-height:1.45}
+.bc .mf{font-size:12.5px;color:var(--sub)}
+.bc .src{font-size:11px;color:var(--sub);margin-top:auto}
+.bc .src a{color:var(--sub)}
+.bc button{align-self:flex-start;margin-top:6px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;align-self:flex-start}
+.tag.f{background:var(--fbg);color:#8a3f12}
+.tag.m{background:var(--mbg);color:#1d4c63}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=search],select{font-family:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input[type=search]{flex:1;min-width:180px}
+button.btn{font-family:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--ink)}
+button.btn:hover{border-color:var(--ink)}
+.count{font-size:13px;color:var(--sub)}
+
+/* table rows */
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:44px 1fr 150px 210px 70px;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.head{font-size:12px;color:var(--sub);background:#faf9f5;padding:8px 16px}
+.rk{font-weight:900;font-size:18px;color:var(--sub);text-align:center}
+.nm{font-weight:700;font-size:14.5px;line-height:1.4}
+.meta{font-size:11.5px;color:var(--sub);font-weight:400;margin-top:2px}
+.meta a{color:var(--sub)}
+.vals{font-size:13px;line-height:1.5}
+.vals .m{color:var(--m)} .vals .f{color:var(--f)}
+.vals b{font-weight:700}
+.ratio{font-weight:900;font-size:20px;text-align:right;white-space:nowrap}
+.ratio.f{color:var(--f)} .ratio.m{color:var(--m)}
+.bar{position:relative;height:22px}
+.bar .axis{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#bbb}
+.bar .fill{position:absolute;top:4px;height:14px;border-radius:3px}
+.bar .lab{position:absolute;top:-1px;font-size:10px;color:var(--sub)}
+.note{font-size:11.5px;color:var(--sub);margin-top:3px}
+@media (max-width:720px){
+  .row{grid-template-columns:34px 1fr 70px;grid-template-areas:"rk nm ratio" "rk vals vals" "rk bar bar"}
+  .row.head{display:none}
+  .rk{grid-area:rk;align-self:start}
+  .nm{grid-area:nm} .vals{grid-area:vals} .bar{grid-area:bar} .ratio{grid-area:ratio}
+}
+
+/* intl */
+.intl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.intl{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h3{margin:0 0 4px;font-size:15px}
+.panel .sub{font-size:12px;color:var(--sub);margin:0 0 10px}
+.hb{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.hb .t{height:12px;background:#ddd;border-radius:3px}
+.hb.jp{font-weight:700}
+.hb.jp .t{background:var(--f)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums}
+.panel .src{font-size:11px;color:var(--sub);margin-top:8px}
+.panel .src a{color:var(--sub)}
+
+footer{margin-top:40px;font-size:12px;color:var(--sub)}
+footer a{color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.copybox{width:100%;min-height:90px;font-family:inherit;font-size:12px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>男女差データベース</h1>
+  <p>公的統計から男女差を<b>「何倍か」</b>という一つの物差しで比べ、差が大きい順に並べました。女性側に偏る指標も男性側に偏る指標も同じ基準で並べています。</p>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--m)"></span>男性</span>
+    <span><span class="dot" style="background:var(--f)"></span>女性</span>
+    <span>倍率＝大きい方 ÷ 小さい方（色は値が大きい側）</span>
+  </div>
+</header>
+
+<h2 id="buzz-title">差がでかい切り口 12選</h2>
+<p class="h2sub">投稿用の文面（出典付き）をコピーできます。</p>
+<div class="buzz" id="buzz"></div>
+
+<h2 id="db-title">全指標データベース</h2>
+<p class="h2sub" id="db-sub"></p>
+<div class="controls">
+  <div class="chips" id="cats"></div>
+</div>
+<div class="controls">
+  <input type="search" id="q" placeholder="指標名で検索（例：家事、議員、寿命）">
+  <select id="side" aria-label="値が大きい側">
+    <option value="all">男女どちらも</option>
+    <option value="f">女性の値が大きい指標</option>
+    <option value="m">男性の値が大きい指標</option>
+  </select>
+  <select id="sort" aria-label="並べ替え">
+    <option value="gap">差が大きい順（倍率）</option>
+    <option value="cat">分野順</option>
+    <option value="year">新しい順</option>
+  </select>
+  <button class="btn" id="csv">CSVをコピー</button>
+  <span class="count" id="count"></span>
+</div>
+<textarea class="copybox" id="csvbox" readonly></textarea>
+<div class="list" id="list"></div>
+
+<h2 id="intl-title">国際比較</h2>
+<p class="h2sub">日本の位置を他国と並べて見ます。</p>
+<div class="intl">
+  <div class="panel" id="ggi">
+    <h3>ジェンダーギャップ指数 2026（1＝完全平等）</h3>
+    <p class="sub">日本は145か国中117位、G7で最下位</p>
+    <div id="ggibars"></div>
+    <p class="src">出典：世界経済フォーラム「Global Gender Gap Report 2026」（<a href="https://www.nippon.com/ja/japan-data/h02905/">nippon.com掲載の表</a>）</p>
+  </div>
+  <div class="panel" id="ggi-sub">
+    <h3>日本の分野別順位（2026、145か国中）</h3>
+    <p class="sub">政治と経済が足を引っ張る構図</p>
+    <div id="subbars"></div>
+    <p class="src">出典：世界経済フォーラム 2026年版（<a href="https://kumanichi.com/articles/2036543">共同通信</a>）</p>
+  </div>
+  <div class="panel" id="wage-intl">
+    <h3>フルタイムの男女賃金格差（男性中央値比で女性が何％低いか、2024年）</h3>
+    <p class="sub">OECD平均は約10%</p>
+    <div id="wagebars"></div>
+    <p class="src">出典：OECD Gender wage gap（<a href="https://www.jil.go.jp/kokunai/statistics/databook/2026/05/d2026_5T-10.pdf">JILPT国際労働比較2026</a>、<a href="https://koreatimes.co.kr/southkorea/society/20260907/public-sector-gender-pay-gap-falls-below-20-for-1st-time">Korea Times</a>、<a href="https://www.oecd.org/en/publications/pay-transparency-in-progress_121f268d-en/full-report/pay-transparency-in-progress_6f4e7063.html">OECD</a>）</p>
+  </div>
+  <div class="panel" id="parl-intl">
+    <h3>国会議員に占める女性の割合</h3>
+    <p class="sub">世界平均は全議院合計、日本は院別</p>
+    <div id="parlbars"></div>
+    <p class="src">出典：<a href="https://www.ipu.org/news/press-releases/2026-03/womens-representation-in-parliament-sees-sluggish-gains">IPU（2026年1月1日時点）</a>、<a href="https://www.seikatubunka.metro.tokyo.lg.jp/documents/d/seikatubunka/11_gender-equal-2026-2-3">内閣府「女性の政策・方針決定参画状況調べ」（2026年2月時点）</a></p>
+  </div>
+</div>
+
+<footer>
+  <p><b>見方の注意</b>：倍率は「大きい方の値 ÷ 小さい方の値」です。「女性の割合」で示される指標（議員・管理職など）は、男性の割合＝100−女性の割合として計算しています。時間の指標は10歳以上の全員（その行動をしなかった人を含む）の1日平均です。年次・定義は指標ごとに異なり、倍率が大きいことはそのまま原因や優劣を示すものではありません。</p>
+  <p>各値は出典リンク先の公表資料から転記しました（2026年11月時点で確認）。計算で出した値は注記しています。</p>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- データ ----------
+// t: 'pair' 男女それぞれの値 / 'share' 女性の割合(%)のみ（男性=100-女性）
+// u: 単位, fmt: 'min' は分→時間表記
+const SRC = {
+  chingin:["厚労省 令和7年賃金構造基本統計調査","https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/dl/13.pdf"],
+  wp8work:["内閣府 男女共同参画白書 令和8年版（就業）","https://www.gender.go.jp/about_danjo/whitepaper/r08/zentai/html/honpen/b1_s02_01.html"],
+  wp8wlb:["内閣府 男女共同参画白書 令和8年版（仕事と生活の調和）","https://www.gender.go.jp/about_danjo/whitepaper/r08/zentai/html/honpen/b1_s02_02.html"],
+  wp8pov:["内閣府 男女共同参画白書 令和8年版（貧困等）","https://www.gender.go.jp/about_danjo/whitepaper/r08/zentai/html/honpen/b1_s06_00.html"],
+  wp8pol:["内閣府 男女共同参画白書 令和8年版（政治分野）","https://www.gender.go.jp/about_danjo/whitepaper/r08/zentai/html/honpen/b1_s01_01.html"],
+  wp8eco:["内閣府 男女共同参画白書 令和8年版（経済分野）","https://www.gender.go.jp/about_danjo/whitepaper/r08/zentai/html/honpen/b1_s01_04.html"],
+  wp8adm:["内閣府 男女共同参画白書 令和8年版（行政分野）","https://www.gender.go.jp/about_danjo/whitepaper/r08/zentai/html/honpen/b1_s01_03.html"],
+  wp8jud:["内閣府 男女共同参画白書 令和8年版（司法分野）","https://www.gender.go.jp/about_danjo/whitepaper/r08/zentai/html/honpen/b1_s01_02.html"],
+  roudou:["総務省 労働力調査（基本集計）2025年平均","https://www.stat.go.jp/data/roudou/sokuhou/nen/ft/pdf/youyaku.pdf"],
+  hataraku:["厚労省 令和7年版 働く女性の実情","https://www.mhlw.go.jp/bunya/koyoukintou/josei-jitsujo/dl/25-01.pdf"],
+  ikukyu:["厚労省 令和7年度雇用均等基本調査","https://tomoiku.mhlw.go.jp/assets/pdf/activity/ikujikyuugyou_rate_r7.pdf"],
+  shakai:["総務省 令和3年社会生活基本調査","https://www.stat.go.jp/data/shakai/2021/pdf/youyakua.pdf"],
+  shakaiA:["総務省 令和3年社会生活基本調査（結果の概要）","https://www.stat.go.jp/data/shakai/2021/pdf/gaiyoua.pdf"],
+  today190:["総務省統計局 統計Today No.190","https://www.stat.go.jp/info/today/pdf/190.pdf"],
+  life25:["厚労省 令和7年簡易生命表","https://www.mhlw.go.jp/toukei/saikin/hw/life/life25/dl/life25-03.pdf"],
+  life25b:["厚労省 令和7年簡易生命表","https://www.mhlw.go.jp/content/12602000/001749652.pdf"],
+  kenko:["厚労省 令和6年国民健康・栄養調査（ケアネット報道）","https://www.carenet.com/news/general/carenet/61900"],
+  kon:["厚労省 人口動態統計（確定数）令和6年","https://www.mhlw.go.jp/toukei/youran/aramashi/kekkon.pdf"],
+  mikon:["国立社会保障・人口問題研究所 人口統計資料集（2020年国勢調査）","https://www.ipss.go.jp/syoushika/tohkei/Data/Popular2026/T06-23.files/sheet001.htm"],
+  shingaku:["文科省 令和7年度学校基本調査（東京都 女性活躍推進計画掲載値）","https://www.seikatubunka.metro.tokyo.lg.jp/documents/d/seikatubunka/10_gender-equal-2026-2-2"],
+  gakko:["文科省 令和7年度学校基本調査（nippon.com）","https://www.nippon.com/ja/japan-data/h02540/"],
+  kagaku:["総務省 2025年科学技術研究調査","https://www.stat.go.jp/data/kagaku/kekka/youyaku/pdf/2025youyak.pdf"],
+  ishi:["厚労省 令和6年医師・歯科医師・薬剤師統計","https://www.mhlw.go.jp/toukei/saikin/hw/ishi/24/dl/R06_2houdou.pdf"],
+  ishikai:["日本医師会 女性医師の勤務環境の現況に関する調査","https://med.or.jp/joseiishi/docs/r07wd_survey.pdf"],
+  giin:["内閣府 女性の政策・方針決定参画状況調べ（東京都資料掲載）","https://www.seikatubunka.metro.tokyo.lg.jp/documents/d/seikatubunka/11_gender-equal-2026-2-3"],
+  shucho:["内閣府 首長・地方議会の女性割合（2025年12月31日時点）","https://www.gender.go.jp/policy/positive_act/pdf/sankou_08_06.pdf"],
+  yakushoku:["内閣府 女性の政策・方針決定参画状況調べ 国会の役職","https://www.gender.go.jp/research/kenkyu/sankakujokyo/2025/pdf/1-1-a-5.pdf"]
+};
+
+const CATS = {econ:"賃金・お金",work:"働き方",home:"家事・育児・時間",life:"健康・寿命",family:"結婚・家族",edu:"教育・専門職",lead:"政治・管理職"};
+
+const D = [
+ // 賃金・お金
+ {c:"econ",n:"一般労働者の月額賃金（所定内給与）",t:"pair",m:373.4,f:285.9,u:"千円",y:"2025",s:"chingin"},
+ {c:"econ",n:"短時間労働者の時給",t:"pair",m:1769,f:1418,u:"円",y:"2025",s:"chingin"},
+ {c:"econ",n:"一般労働者の平均勤続年数",t:"pair",m:14.2,f:10.4,u:"年",y:"2025",s:"chingin"},
+ {c:"econ",n:"正社員・正職員の所定内給与（男性＝100）",t:"pair",m:100,f:78.7,u:"",y:"2025",s:"wp8work"},
+ {c:"econ",n:"高齢者（66歳以上）の貧困率",t:"pair",m:16.6,f:22.8,u:"%",y:"白書2026掲載",s:"wp8pov",note:"OECDデータに基づく白書の値"},
+ // 働き方
+ {c:"work",n:"非正規雇用の割合（役員を除く雇用者）",t:"pair",m:22.3,f:52.0,u:"%",y:"2025",s:"roudou",note:"正規・非正規の人数（男2367万/678万、女1341万/1450万）から計算"},
+ {c:"work",n:"非正規雇用の人数",t:"pair",m:678,f:1450,u:"万人",y:"2025",s:"roudou"},
+ {c:"work",n:"育児休業の取得率",t:"pair",m:50.9,f:88.3,u:"%",y:"2025年度",s:"ikukyu",note:"男性は前年度40.5%から上昇"},
+ {c:"work",n:"テレワーク制度で働く雇用者の割合",t:"pair",m:27.1,f:13.6,u:"%",y:"2024年度",s:"wp8wlb"},
+ {c:"work",n:"就業率（15〜64歳）",t:"pair",m:84.6,f:75.3,u:"%",y:"2025",s:"roudou"},
+ {c:"work",n:"労働力率（15〜64歳）",t:"pair",m:87.0,f:77.2,u:"%",y:"2025",s:"hataraku"},
+ {c:"work",n:"年次有給休暇の取得率",t:"pair",m:64.2,f:72.2,u:"%",y:"2024",s:"wp8wlb"},
+ {c:"work",n:"仕事の時間（1日平均）",t:"pair",m:267,f:152,u:"分",fmt:"min",y:"2021",s:"shakai"},
+ // 家事・時間
+ {c:"home",n:"家事の時間（1日平均）",t:"pair",m:25,f:146,u:"分",fmt:"min",y:"2021",s:"shakai"},
+ {c:"home",n:"家事関連時間（家事・育児・介護・買い物）",t:"pair",m:51,f:204,u:"分",fmt:"min",y:"2021",s:"shakai"},
+ {c:"home",n:"育児の時間（1日平均、全体）",t:"pair",m:6,f:21,u:"分",fmt:"min",y:"2021",s:"shakai"},
+ {c:"home",n:"6歳未満の子がいる夫・妻の家事関連時間",t:"pair",m:114,f:448,u:"分",fmt:"min",y:"2021",s:"today190",note:"男性＝夫、女性＝妻"},
+ {c:"home",n:"スポーツの時間（1日平均）",t:"pair",m:16,f:10,u:"分",fmt:"min",y:"2021",s:"shakai"},
+ {c:"home",n:"介護している人の介護・看護時間",t:"pair",m:146,f:141,u:"分",fmt:"min",y:"2021",s:"shakaiA",note:"介護者のみの平均。男性の方が長い"},
+ {c:"home",n:"睡眠時間",t:"pair",m:478,f:469,u:"分",fmt:"min",y:"2021",s:"shakai"},
+ // 健康・寿命
+ {c:"life",n:"喫煙率（習慣的に喫煙）",t:"pair",m:24.5,f:6.5,u:"%",y:"2024",s:"kenko"},
+ {c:"life",n:"90歳まで生きる人の割合",t:"pair",m:26.7,f:50.8,u:"%",y:"2025",s:"life25"},
+ {c:"life",n:"生活習慣病リスクを高める量の飲酒",t:"pair",m:13.9,f:9.3,u:"%",y:"2024",s:"kenko",note:"基準は男性40g/日以上、女性20g/日以上"},
+ {c:"life",n:"1日の歩数",t:"pair",m:7763,f:6495,u:"歩",y:"2024",s:"kenko"},
+ {c:"life",n:"平均寿命",t:"pair",m:81.35,f:87.33,u:"歳",y:"2025",s:"life25b",note:"男性は女性87.33年と男女差5.98年から計算"},
+ {c:"life",n:"65歳まで生きる人の割合",t:"pair",m:89.9,f:94.5,u:"%",y:"2025",s:"life25"},
+ {c:"life",n:"寿命中位数（半数が生存する年齢）",t:"pair",m:84.13,f:90.17,u:"歳",y:"2025",s:"life25"},
+ // 結婚・家族
+ {c:"family",n:"離婚相手から養育費を受け取っている割合",t:"pair",m:8.7,f:28.1,u:"%",y:"白書2026掲載",s:"wp8pov",note:"男性＝父子世帯、女性＝母子世帯"},
+ {c:"family",n:"50歳時点で結婚歴のない人の割合",t:"pair",m:28.25,f:17.81,u:"%",y:"2020",s:"mikon"},
+ {c:"family",n:"平均初婚年齢",t:"pair",m:31.1,f:29.8,u:"歳",y:"2024",s:"kon"},
+ // 教育・専門職
+ {c:"edu",n:"薬剤師に占める女性",t:"share",f:62.0,y:"2024",s:"ishi"},
+ {c:"edu",n:"小学校教員に占める女性",t:"share",f:62.7,y:"2025",s:"gakko"},
+ {c:"edu",n:"研究者に占める女性",t:"share",f:19.0,y:"2025年3月",s:"kagaku"},
+ {c:"edu",n:"弁護士に占める女性",t:"share",f:20.6,y:"2025",s:"wp8jud"},
+ {c:"edu",n:"医師に占める女性",t:"share",f:24.4,y:"2024",s:"ishi"},
+ {c:"edu",n:"歯科医師に占める女性",t:"share",f:27.2,y:"2024",s:"ishi"},
+ {c:"edu",n:"大学教員に占める女性",t:"share",f:28.2,y:"2025",s:"gakko"},
+ {c:"edu",n:"検察官（検事）に占める女性",t:"share",f:28.3,y:"2025",s:"wp8jud"},
+ {c:"edu",n:"裁判官に占める女性",t:"share",f:29.7,y:"2024",s:"wp8jud"},
+ {c:"edu",n:"司法試験合格者に占める女性",t:"share",f:30.3,y:"2025",s:"wp8jud"},
+ {c:"edu",n:"高校教員に占める女性",t:"share",f:34.1,y:"2025",s:"gakko"},
+ {c:"edu",n:"医学科合格者に占める女性",t:"share",f:39.9,y:"2025年度",s:"ishikai"},
+ {c:"edu",n:"中学校教員に占める女性",t:"share",f:45.0,y:"2025",s:"gakko"},
+ {c:"edu",n:"大学学部生に占める女性",t:"share",f:46.1,y:"2025",s:"gakko"},
+ {c:"edu",n:"大学・短大進学率（浪人含む）",t:"pair",m:61.5,f:61.2,u:"%",y:"2025",s:"shingaku",note:"東京都の値と全国との差から計算"},
+ // 政治・管理職
+ {c:"lead",n:"衆議院の常任委員長に占める女性",t:"share",f:0,y:"2026年2月",s:"yakushoku",note:"17人中0人"},
+ {c:"lead",n:"市区町村長に占める女性",t:"share",f:4.1,y:"2025年末",s:"shucho",note:"1,736人中71人"},
+ {c:"lead",n:"国家公務員の指定職に占める女性",t:"share",f:5.6,y:"2025年7月",s:"wp8adm"},
+ {c:"lead",n:"都道府県知事に占める女性",t:"share",f:6.5,y:"2025年末",s:"shucho",note:"46人中3人（改選中を除く）"},
+ {c:"lead",n:"国家公務員の本省課室長に占める女性",t:"share",f:8.9,y:"2025年7月",s:"wp8adm"},
+ {c:"lead",n:"民間企業の部長級に占める女性",t:"share",f:9.3,y:"2025",s:"wp8eco",note:"常用労働者100人以上の企業"},
+ {c:"lead",n:"上場企業の役員に占める女性",t:"share",f:14.0,y:"2025",s:"wp8eco",note:"東証プライムでは17.7%"},
+ {c:"lead",n:"管理的職業従事者に占める女性",t:"share",f:14.4,y:"2025",s:"wp8eco",note:"諸外国はおおむね30%以上"},
+ {c:"lead",n:"衆議院議員に占める女性",t:"share",f:14.6,y:"2026年2月",s:"giin",note:"465人中68人"},
+ {c:"lead",n:"都道府県議会議員に占める女性",t:"share",f:14.7,y:"2025年末",s:"wp8pol"},
+ {c:"lead",n:"町村議会議員に占める女性",t:"share",f:14.9,y:"2025年末",s:"wp8pol"},
+ {c:"lead",n:"民間企業の課長級に占める女性",t:"share",f:16.1,y:"2025",s:"wp8eco"},
+ {c:"lead",n:"市議会議員に占める女性",t:"share",f:20.3,y:"2025年末",s:"wp8pol"},
+ {c:"lead",n:"衆院選（2026年2月）の候補者に占める女性",t:"share",f:24.4,y:"2026",s:"wp8pol"},
+ {c:"lead",n:"民間企業の係長級に占める女性",t:"share",f:25.2,y:"2025",s:"wp8eco"},
+ {c:"lead",n:"参議院議員に占める女性",t:"share",f:30.0,y:"2026年2月",s:"giin",note:"74人"},
+ {c:"lead",n:"特別区（東京23区）議会議員に占める女性",t:"share",f:36.2,y:"2025年末",s:"wp8pol"},
+ {c:"lead",n:"国家公務員採用者に占める女性",t:"share",f:40.4,y:"2025年4月",s:"wp8adm"}
+];
+
+// 切り口カード（数値は D から計算）
+const BUZZ = [
+ {k:"衆議院の常任委員長に占める女性",hl:"衆議院の常任委員長17人、女性は0人",big:"0",bs:"人"},
+ {k:"市区町村長に占める女性",hl:"市区町村長の女性は4.1%。首長は男性が約23倍"},
+ {k:"家事の時間（1日平均）",hl:"家事の時間、女性は男性の約6倍"},
+ {k:"家事関連時間（家事・育児・介護・買い物）",hl:"家事・育児・介護の時間、女性は1日3時間24分、男性は51分"},
+ {k:"6歳未満の子がいる夫・妻の家事関連時間",hl:"未就学児のいる妻の家事育児は1日7時間28分。夫は1時間54分"},
+ {k:"喫煙率（習慣的に喫煙）",hl:"タバコを吸う人の割合、男性は女性の約3.8倍"},
+ {k:"民間企業の部長級に占める女性",hl:"部長の女性は9.3%。係長では25.2%なのに"},
+ {k:"離婚相手から養育費を受け取っている割合",hl:"養育費を受け取れている母子世帯は28.1%だけ"},
+ {k:"非正規雇用の割合（役員を除く雇用者）",hl:"働く女性の52%が非正規。男性は22%"},
+ {k:"90歳まで生きる人の割合",hl:"90歳まで生きるのは女性の2人に1人、男性は4人に1人"},
+ {k:"50歳時点で結婚歴のない人の割合",hl:"50歳で結婚歴なし、男性28%・女性18%"},
+ {k:"薬剤師に占める女性",hl:"逆転指標：薬剤師の62%は女性"}
+];
+
+// ---------- 計算 ----------
+D.forEach(d=>{
+  if(d.t==="share"){d.m=+(100-d.f).toFixed(1); d.u="%"; d.mLabel="男性"; d.fLabel="女性";}
+  const hi=Math.max(d.m,d.f), lo=Math.min(d.m,d.f);
+  d.side = d.f>d.m ? "f" : (d.m>d.f ? "m" : "eq");
+  d.ratio = lo===0 ? Infinity : hi/lo;
+});
+
+const fmtV=(v,d)=>{
+  if(d.fmt==="min"){const h=Math.floor(v/60),mi=v%60;return h? `${h}時間${mi}分` : `${mi}分`;}
+  const s = Number.isInteger(v)? v.toLocaleString("ja-JP") : v.toLocaleString("ja-JP",{maximumFractionDigits:2});
+  return s + (d.u||"");
+};
+const fmtR=r=> r===Infinity ? "—" : (r>=10? r.toFixed(0) : r.toFixed(1))+"倍";
+
+// ---------- 切り口カード ----------
+const buzzEl=document.getElementById("buzz");
+BUZZ.forEach(b=>{
+  const d=D.find(x=>x.n===b.k); if(!d) return;
+  const src=SRC[d.s];
+  const el=document.createElement("div"); el.className="bc";
+  const tag=document.createElement("span");
+  tag.className="tag "+(d.side==="f"?"f":"m");
+  tag.textContent = d.side==="f" ? "女性の値が大きい" : "男性の値が大きい";
+  const big=document.createElement("div"); big.className="big";
+  big.style.color = d.side==="f" ? "var(--f)" : "var(--m)";
+  if(b.big){big.textContent=b.big; const s=document.createElement("small"); s.textContent=b.bs; big.appendChild(s);}
+  else {big.textContent=fmtR(d.ratio).replace("倍",""); const s=document.createElement("small"); s.textContent="倍"; big.appendChild(s);}
+  const hl=document.createElement("div"); hl.className="hl"; hl.textContent=b.hl;
+  const mf=document.createElement("div"); mf.className="mf";
+  mf.textContent=`男性 ${fmtV(d.m,d)} ／ 女性 ${fmtV(d.f,d)}（${d.y}）`;
+  const s=document.createElement("div"); s.className="src";
+  const a=document.createElement("a"); a.href=src[1]; a.textContent="出典："+src[0]; s.appendChild(a);
+  const btn=document.createElement("button"); btn.className="btn"; btn.textContent="投稿文をコピー";
+  btn.addEventListener("click",()=>copy(`${b.hl}\n\n男性 ${fmtV(d.m,d)}／女性 ${fmtV(d.f,d)}（${d.y}）\n出典：${src[0]}\n${src[1]}`));
+  el.append(tag,big,hl,mf,s,btn); buzzEl.appendChild(el);
+});
+
+// ---------- データベース ----------
+let cat="all";
+const catsEl=document.getElementById("cats");
+[["all","すべて"],...Object.entries(CATS)].forEach(([k,v])=>{
+  const b=document.createElement("button"); b.className="chip"; b.textContent=v;
+  b.setAttribute("aria-pressed",k===cat); b.dataset.k=k;
+  b.addEventListener("click",()=>{cat=k;[...catsEl.children].forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===k));render();});
+  catsEl.appendChild(b);
+});
+["q","side","sort"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+
+function filtered(){
+  const q=document.getElementById("q").value.trim();
+  const side=document.getElementById("side").value;
+  const sort=document.getElementById("sort").value;
+  let r=D.filter(d=>(cat==="all"||d.c===cat)&&(side==="all"||d.side===side)&&(!q||d.n.includes(q)||CATS[d.c].includes(q)));
+  const catOrder=Object.keys(CATS);
+  if(sort==="gap") r.sort((a,b)=>b.ratio-a.ratio);
+  else if(sort==="cat") r.sort((a,b)=>catOrder.indexOf(a.c)-catOrder.indexOf(b.c)||b.ratio-a.ratio);
+  else r.sort((a,b)=>String(b.y).localeCompare(String(a.y))||b.ratio-a.ratio);
+  return r;
+}
+
+function bar(d){
+  // 女性÷男性 を log2 で中央から左右に（右＝女性が大きい）。±3（8倍）で頭打ち
+  const wrap=document.createElement("div"); wrap.className="bar";
+  const ax=document.createElement("div"); ax.className="axis"; wrap.appendChild(ax);
+  let lr = d.m===0 ? 3 : (d.f===0 ? -3 : Math.log2(d.f/d.m));
+  lr=Math.max(-3,Math.min(3,lr));
+  const w=Math.abs(lr)/3*50;
+  const f=document.createElement("div"); f.className="fill";
+  f.style.width=w+"%"; f.style.left=(lr>=0?50:50-w)+"%";
+  f.style.background= lr>=0 ? "var(--f)" : "var(--m)";
+  wrap.appendChild(f);
+  const l1=document.createElement("span"); l1.className="lab"; l1.style.left="0"; l1.textContent="← 男性";
+  const l2=document.createElement("span"); l2.className="lab"; l2.style.right="0"; l2.textContent="女性 →";
+  wrap.append(l1,l2);
+  return wrap;
+}
+
+function render(){
+  const r=filtered();
+  const list=document.getElementById("list"); list.textContent="";
+  const head=document.createElement("div"); head.className="row head";
+  ["順位","指標","男性 ／ 女性","差の向きと大きさ","倍率"].forEach(t=>{const s=document.createElement("div");s.textContent=t;head.appendChild(s);});
+  list.appendChild(head);
+  r.forEach((d,i)=>{
+    const row=document.createElement("div"); row.className="row";
+    const rk=document.createElement("div"); rk.className="rk"; rk.textContent=i+1;
+    const nm=document.createElement("div"); nm.className="nm"; nm.textContent=d.n;
+    const meta=document.createElement("div"); meta.className="meta";
+    const src=SRC[d.s];
+    meta.append(CATS[d.c]+" ・ "+d.y+" ・ ");
+    const a=document.createElement("a"); a.href=src[1]; a.textContent=src[0]; meta.appendChild(a);
+    nm.appendChild(meta);
+    if(d.note){const n=document.createElement("div");n.className="note";n.textContent="※"+d.note;nm.appendChild(n);}
+    const vals=document.createElement("div"); vals.className="vals";
+    const vm=document.createElement("div"); vm.className="m"; vm.append("男性 "); const bm=document.createElement("b"); bm.textContent=fmtV(d.m,d); vm.appendChild(bm);
+    const vf=document.createElement("div"); vf.className="f"; vf.append("女性 "); const bf=document.createElement("b"); bf.textContent=fmtV(d.f,d); vf.appendChild(bf);
+    vals.append(vm,vf);
+    const ra=document.createElement("div"); ra.className="ratio "+(d.side==="f"?"f":"m");
+    ra.textContent = d.ratio===Infinity ? "全員男性" : fmtR(d.ratio);
+    if(d.ratio===Infinity) ra.style.fontSize="14px";
+    row.append(rk,nm,vals,bar(d),ra);
+    list.appendChild(row);
+  });
+  document.getElementById("count").textContent=r.length+"件";
+  document.getElementById("db-sub").textContent=`${D.length}指標 ・ ${Object.keys(CATS).length}分野。並べ替え・絞り込みができます。`;
+}
+render();
+
+// CSV
+document.getElementById("csv").addEventListener("click",()=>{
+  const rows=[["分野","指標","男性","女性","単位","倍率","値が大きい側","年","出典","URL","注記"]];
+  filtered().forEach(d=>rows.push([CATS[d.c],d.n,d.m,d.f,d.fmt==="min"?"分":(d.u||""),d.ratio===Infinity?"":d.ratio.toFixed(2),d.side==="f"?"女性":"男性",d.y,SRC[d.s][0],SRC[d.s][1],d.note||""]));
+  const csv=rows.map(r=>r.map(v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(",")).join("\n");
+  copy(csv,true);
+});
+
+function copy(text,isCsv){
+  const done=()=>toast("コピーしました");
+  try{
+    navigator.clipboard.writeText(text).then(done,()=>fallback(text,isCsv));
+  }catch(e){fallback(text,isCsv);}
+}
+function fallback(text){
+  const box=document.getElementById("csvbox"); box.style.display="block"; box.value=text; box.focus(); box.select();
+  toast("下の欄から手動でコピーしてください");
+}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800);}
+
+// ---------- 国際比較 ----------
+function hbars(id,items,max,dec,suffix){
+  const el=document.getElementById(id);
+  items.forEach(([n,v,jp])=>{
+    const r=document.createElement("div"); r.className="hb"+(jp?" jp":"");
+    const a=document.createElement("span"); a.textContent=n;
+    const t=document.createElement("div"); const tr=document.createElement("div"); tr.className="t"; tr.style.width=(v/max*100)+"%"; t.appendChild(tr);
+    const b=document.createElement("span"); b.className="v"; b.textContent=v.toFixed(dec)+(suffix||"");
+    r.append(a,t,b); el.appendChild(r);
+  });
+}
+hbars("ggibars",[["アイスランド",.930],["英国",.842],["ドイツ",.817],["フランス",.779],["カナダ",.777],["米国",.749],["イタリア",.708],["中国",.699],["韓国",.693],["日本",.670,1]],1,3);
+// 分野別順位：短いほど良い→ バーは順位の長さ
+(function(){
+  const el=document.getElementById("subbars");
+  [["政治",121],["経済",119],["教育",68],["健康",49]].forEach(([n,v])=>{
+    const r=document.createElement("div"); r.className="hb jp";
+    const a=document.createElement("span"); a.textContent=n;
+    const t=document.createElement("div"); const tr=document.createElement("div"); tr.className="t"; tr.style.width=(v/145*100)+"%"; t.appendChild(tr);
+    const b=document.createElement("span"); b.className="v"; b.textContent=v+"位";
+    r.append(a,t,b); el.appendChild(r);
+  });
+  const p=document.createElement("p"); p.className="sub"; p.style.marginTop="8px"; p.textContent="バーが長いほど下位（145位が最下位）";
+  el.appendChild(p);
+})();
+hbars("wagebars",[["韓国",29.0],["日本",20.7,1],["米国",17.3],["OECD平均",10]],30,1,"%");
+hbars("parlbars",[["参議院（日本）",30.0,1],["世界平均",27.5],["衆議院（日本）",14.6,1]],50,1,"%");
+</script>
+</body>
+</html>
