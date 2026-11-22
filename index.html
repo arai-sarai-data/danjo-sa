@@ -9,7 +9,11 @@
 <meta property="og:title" content="男女差データベース ― 差が大きい順に見る日本の男女格差">
 <meta name="description" content="公的統計から男女差を「何倍か」という一つの物差しで比べ、差が大きい順に並べたデータベース。">
 <meta property="og:description" content="公的統計から男女差を「何倍か」という一つの物差しで比べ、差が大きい順に並べたデータベース。">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://arai-sarai-data.github.io/danjo-sa/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arai-sarai-data.github.io/danjo-sa/og.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -262,9 +266,10 @@ const D = [
  {c:"edu",n:"医学科合格者に占める女性",t:"share",f:39.9,y:"2025年度",s:"ishikai"},
  {c:"edu",n:"中学校教員に占める女性",t:"share",f:45.0,y:"2025",s:"gakko"},
  {c:"edu",n:"大学学部生に占める女性",t:"share",f:46.1,y:"2025",s:"gakko"},
- {c:"edu",n:"大学・短大進学率（浪人含む）",t:"pair",m:61.5,f:61.2,u:"%",y:"2025",s:"shingaku",note:"東京都の値と全国との差から計算"},
+ {c:"edu",n:"大学・短大進学率（浪人含む）",t:"pair",m:61.5,f:61.2,u:"%",y:"2025",s:"shingaku",note:"全国の値（過年度高卒者を含む）。東京都の資料に掲載の学校基本調査の値"},
  // 政治・管理職
  {c:"lead",n:"衆議院の常任委員長に占める女性",t:"share",f:0,y:"2026年2月",s:"yakushoku",note:"17人中0人"},
+ {c:"lead",n:"参議院の常任委員長に占める女性",t:"share",f:23.5,y:"2026年2月",s:"yakushoku",note:"17人中4人（衆議院は0人）"},
  {c:"lead",n:"市区町村長に占める女性",t:"share",f:4.1,y:"2025年末",s:"shucho",note:"1,736人中71人"},
  {c:"lead",n:"国家公務員の指定職に占める女性",t:"share",f:5.6,y:"2025年7月",s:"wp8adm"},
  {c:"lead",n:"都道府県知事に占める女性",t:"share",f:6.5,y:"2025年末",s:"shucho",note:"46人中3人（改選中を除く）"},
@@ -286,14 +291,14 @@ const D = [
 
 // 切り口カード（数値は D から計算）
 const BUZZ = [
- {k:"衆議院の常任委員長に占める女性",hl:"衆議院の常任委員長17人、女性は0人",big:"0",bs:"人"},
+ {k:"衆議院の常任委員長に占める女性",hl:"衆議院の常任委員長17人、女性は0人（参議院は17人中4人）",big:"0",bs:"人"},
  {k:"市区町村長に占める女性",hl:"市区町村長の女性は4.1%。首長は男性が約23倍"},
  {k:"家事の時間（1日平均）",hl:"家事の時間、女性は男性の約6倍"},
  {k:"家事関連時間（家事・育児・介護・買い物）",hl:"家事・育児・介護の時間、女性は1日3時間24分、男性は51分"},
  {k:"6歳未満の子がいる夫・妻の家事関連時間",hl:"未就学児のいる妻の家事育児は1日7時間28分。夫は1時間54分"},
  {k:"喫煙率（習慣的に喫煙）",hl:"タバコを吸う人の割合、男性は女性の約3.8倍"},
  {k:"民間企業の部長級に占める女性",hl:"部長の女性は9.3%。係長では25.2%なのに"},
- {k:"離婚相手から養育費を受け取っている割合",hl:"養育費を受け取れている母子世帯は28.1%だけ"},
+ {k:"離婚相手から養育費を受け取っている割合",hl:"養育費を受け取れているのは母子世帯で28.1%、父子世帯では8.7%"},
  {k:"非正規雇用の割合（役員を除く雇用者）",hl:"働く女性の52%が非正規。男性は22%"},
  {k:"90歳まで生きる人の割合",hl:"90歳まで生きるのは女性の2人に1人、男性は4人に1人"},
  {k:"50歳時点で結婚歴のない人の割合",hl:"50歳で結婚歴なし、男性28%・女性18%"},
@@ -454,7 +459,7 @@ hbars("ggibars",[["アイスランド",.930],["英国",.842],["ドイツ",.817],
   const p=document.createElement("p"); p.className="sub"; p.style.marginTop="8px"; p.textContent="バーが長いほど下位（145位が最下位）";
   el.appendChild(p);
 })();
-hbars("wagebars",[["韓国",29.0],["日本",20.7,1],["米国",17.3],["OECD平均",10]],30,1,"%");
+hbars("wagebars",[["韓国",29.0],["日本",20.7,1],["米国",17.3],["OECD平均（約10%）",10]],30,1,"%");
 hbars("parlbars",[["参議院（日本）",30.0,1],["世界平均",27.5],["衆議院（日本）",14.6,1]],50,1,"%");
 </script>
 </body>
