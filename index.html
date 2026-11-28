@@ -39,10 +39,10 @@ h2{font-size:20px;margin:40px 0 4px;font-weight:900}
 .bc .big small{font-size:16px;font-weight:700;margin-left:2px}
 .bc .hl{font-weight:700;font-size:15px;line-height:1.45}
 .bc .mf{font-size:12.5px;color:var(--sub)}
-.bc .src{font-size:11px;color:var(--sub);margin-top:auto}
+.bc .src{font-size:12.5px;color:var(--sub);margin-top:auto}
 .bc .src a{color:var(--sub)}
 .bc button{align-self:flex-start;margin-top:6px}
-.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;align-self:flex-start}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;align-self:flex-start}
 .tag.f{background:var(--fbg);color:#8a3f12}
 .tag.m{background:var(--mbg);color:#1d4c63}
 
@@ -64,7 +64,7 @@ button.btn:hover{border-color:var(--ink)}
 .row.head{font-size:12px;color:var(--sub);background:#faf9f5;padding:8px 16px}
 .rk{font-weight:900;font-size:18px;color:var(--sub);text-align:center}
 .nm{font-weight:700;font-size:14.5px;line-height:1.4}
-.meta{font-size:11.5px;color:var(--sub);font-weight:400;margin-top:2px}
+.meta{font-size:12.5px;color:var(--sub);font-weight:400;margin-top:2px}
 .meta a{color:var(--sub)}
 .vals{font-size:13px;line-height:1.5}
 .vals .m{color:var(--m)} .vals .f{color:var(--f)}
@@ -74,8 +74,8 @@ button.btn:hover{border-color:var(--ink)}
 .bar{position:relative;height:22px}
 .bar .axis{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#bbb}
 .bar .fill{position:absolute;top:4px;height:14px;border-radius:3px}
-.bar .lab{position:absolute;top:-1px;font-size:10px;color:var(--sub)}
-.note{font-size:11.5px;color:var(--sub);margin-top:3px}
+.bar .lab{position:absolute;top:-1px;font-size:12px;color:var(--sub)}
+.note{font-size:12.5px;color:var(--sub);margin-top:3px}
 @media (max-width:720px){
   .row{grid-template-columns:34px 1fr 70px;grid-template-areas:"rk nm ratio" "rk vals vals" "rk bar bar"}
   .row.head{display:none}
@@ -94,7 +94,7 @@ button.btn:hover{border-color:var(--ink)}
 .hb.jp{font-weight:700}
 .hb.jp .t{background:var(--f)}
 .hb .v{text-align:right;font-variant-numeric:tabular-nums}
-.panel .src{font-size:11px;color:var(--sub);margin-top:8px}
+.panel .src{font-size:12.5px;color:var(--sub);margin-top:8px}
 .panel .src a{color:var(--sub)}
 
 footer{margin-top:40px;font-size:12px;color:var(--sub)}
@@ -102,7 +102,21 @@ footer a{color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .copybox{width:100%;min-height:90px;font-family:inherit;font-size:12px;margin-top:8px;display:none}
+
+.dact{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px}
+.dact button{border:1px solid #bbb;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;font:inherit}
+.dact a{color:#777;align-self:center}
+.row.hit{outline:3px solid #e9b949;outline-offset:2px}
+.ecard{font-family:inherit;padding:16px;max-width:640px}.ecard .meta{color:#666;font-size:13px}.ecard h2{margin:.3em 0}
+.ecard .big{font-size:54px;font-weight:800;line-height:1.1}.ecard .big.f{color:var(--f)}.ecard .big.m{color:var(--m)}.ecard .big small{display:block;font-size:15px}
+.ecard .vv{display:flex;gap:18px;margin:10px 0;font-size:18px}.ecard .src{color:#666;font-size:12px}
+.pctl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.pctl button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}.pctl button.on{background:#222;color:#fff}
+.pb .t{background:#b9c3cc}.pb.up .t{background:var(--f)}.psum{font-size:14px}
+#pbars{columns:2 320px;column-gap:24px}
+.ptab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.ptab td,.ptab th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}.ptab small{color:var(--sub)}.ptab .pg{color:var(--f);font-weight:700}.ptab .pb2{color:#7a8a99;font-weight:700}#pmy{font-size:15px;padding:6px 8px;border-radius:8px}
 </style>
+<link rel="canonical" href="https://arai-sarai-data.github.io/danjo-sa/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23111%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2234%22 text-anchor=%22middle%22 fill=%22%23ffd43b%22 font-family=%22sans-serif%22 font-weight=%22900%22%3E%E6%B4%97%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <div class="wrap">
@@ -143,6 +157,20 @@ footer a{color:var(--sub)}
 <textarea class="copybox" id="csvbox" readonly></textarea>
 <div class="list" id="list"></div>
 
+
+<h2 id="pref-title">都道府県別：女性の参画 11指標</h2>
+<p class="h2sub">議会・行政・地域・仕事の11指標で47都道府県を並べます。県を選ぶと、その県の全指標の順位が出ます。</p>
+<div class="panel" id="prefp">
+  <div class="pctl" id="pctl"></div>
+  <p class="psum" id="psum"></p>
+  <div id="pbars"></div>
+  <div class="dact"><button type="button" id="ppng">画像で保存（上位・下位）</button><button type="button" id="pcsv">CSVをコピー（全11指標）</button><a target="_blank" rel="noopener" href="https://github.com/arai-sarai-data/danjo-sa/issues/new?title=%E3%80%90%E8%AA%A4%E3%82%8A%E3%81%AE%E5%A0%B1%E5%91%8A%E3%80%91%E9%83%BD%E9%81%93%E5%BA%9C%E7%9C%8C%E5%88%A5">誤りを報告</a></div>
+  <p class="sub" id="psrc"></p>
+  <h3 style="margin-top:18px">あなたの県は何位？</h3>
+  <select id="pmy"><option value="">都道府県を選ぶ</option></select>
+  <div id="pprof"></div>
+  <p class="sub">数値はすべて資料の表から機械的に読み取ったうえで、47都道府県の合計が資料の全国合計と一致すること、各県の割合が人数から計算した値と一致することを確認しています。</p>
+</div>
 <h2 id="intl-title">国際比較</h2>
 <p class="h2sub">日本の位置を他国と並べて見ます。</p>
 <div class="intl">
@@ -414,6 +442,96 @@ function render(){
 }
 render();
 
+
+// ===== 追加: 指標ごとのリンク・画像保存・埋め込み・誤り報告 =====
+const REPO_ISSUE="https://github.com/arai-sarai-data/danjo-sa/issues/new";
+function did(d){let h=2166136261;for(const c of d.n){h^=c.codePointAt(0);h=Math.imul(h,16777619);}return "i"+(h>>>0).toString(36);}
+function pageURL(){return location.href.split("#")[0].split("?")[0];}
+function cpy(t,btn){const ok=()=>{const o=btn.textContent;btn.textContent="コピー済";setTimeout(()=>btn.textContent=o,1500);};try{navigator.clipboard.writeText(t).then(ok,()=>prompt("コピーしてください",t));}catch(e){prompt("コピーしてください",t);}}
+function wrapT(x,t,w){const o=[];let l="";for(const c of t){if(x.measureText(l+c).width>w&&l){o.push(l);l=c;}else l+=c;}if(l)o.push(l);return o;}
+function pngItem(d){
+  const W=1080,H=1080,cv=document.createElement("canvas"),x=cv.getContext("2d"),F='"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif';
+  cv.width=W;cv.height=H;x.fillStyle="#fbf8f2";x.fillRect(0,0,W,H);
+  x.fillStyle="#555";x.font="500 28px "+F;x.fillText(CATS[d.c]+"・"+d.y,60,90);
+  x.fillStyle="#222";x.font="700 52px "+F;let y=170;wrapT(x,d.n,W-120).forEach(l=>{x.fillText(l,60,y);y+=68;});
+  const big=d.ratio===Infinity?"全員男性":fmtR(d.ratio);x.font="800 120px "+F;x.fillStyle=d.side==="f"?"#c2185b":"#1565c0";x.fillText(big,60,y+130);
+  x.font="600 34px "+F;x.fillText(d.side==="f"?"女性の値が大きい":"男性の値が大きい",60,y+190);
+  const mx=Math.max(d.m,d.f)||1, top=y+260;
+  [["男性",d.m,"#1565c0"],["女性",d.f,"#c2185b"]].forEach(([lab,v,c],k)=>{const yy=top+k*120;x.fillStyle="#333";x.font="700 36px "+F;x.fillText(lab,60,yy+50);
+    x.fillStyle=c;x.fillRect(190,yy+10,(W-460)*v/mx,56);x.fillStyle="#222";x.font="700 36px "+F;x.fillText(fmtV(v,d),190+(W-460)*v/mx+16,yy+52);});
+  x.fillStyle="#555";x.font="400 22px "+F;wrapT(x,"出典："+SRC[d.s][0]+(d.note?"（"+d.note+"）":""),W-120).slice(0,3).forEach((l,k)=>x.fillText(l,60,H-150+k*30));
+  x.fillStyle="#222";x.fillRect(0,H-56,W,56);x.fillStyle="#fff";x.font="600 22px "+F;x.fillText("男女差データベース",60,H-20);
+  const u="arai-sarai-data.github.io/danjo-sa";x.fillText(u,W-60-x.measureText(u).width,H-20);
+  cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="danjo-"+did(d)+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);});
+}
+const _render=render;
+render=function(){
+  _render();
+  const rows=[...document.querySelectorAll("#list .row:not(.head)")], r=filtered();
+  rows.forEach((row,i)=>{const d=r[i];if(!d)return;row.id=did(d);
+    const a=document.createElement("div");a.className="dact";
+    const link=pageURL()+"#"+did(d);
+    a.innerHTML=`<button type="button" class="dpng">画像で保存</button><button type="button" class="dlink">リンク</button><button type="button" class="demb">埋め込み</button><a target="_blank" rel="noopener" href="${REPO_ISSUE}?title=${encodeURIComponent("【誤りの報告】"+d.n)}&body=${encodeURIComponent("指標: "+d.n+"\nURL: "+link+"\n\nどこが違うか:\n\n正しい数値の出典（URL・ページ）:\n")}">誤りを報告</a>`;
+    row.querySelector(".nm").appendChild(a);
+    a.querySelector(".dpng").onclick=()=>pngItem(d);
+    a.querySelector(".dlink").onclick=e=>cpy(link,e.target);
+    a.querySelector(".demb").onclick=e=>cpy(`<iframe src="${pageURL()}?embed=1#${did(d)}" width="100%" height="360" style="border:0" loading="lazy" title="男女差データベース"></iframe>`,e.target);
+  });
+  const h=location.hash.slice(1),t=h&&document.getElementById(h); if(t&&!render.jumped){render.jumped=1;t.classList.add("hit");setTimeout(()=>t.scrollIntoView({block:"center"}),50);}
+};
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D.some(d=>did(d)===h)){document.querySelectorAll(".row.hit").forEach(e=>e.classList.remove("hit"));render.jumped=0;render();}});
+if(location.hash){const h=location.hash.slice(1);if(D.some(d=>did(d)===h)){["cat","side"].forEach(k=>{const e=document.getElementById(k);if(e)e.value="all";});const q=document.getElementById("q");if(q)q.value="";}}
+render();
+(function(){const f=document.querySelector("footer");if(!f)return;const p=document.createElement("p");
+  p.innerHTML=`<b>運営方針</b>：どちらかの性別を持ち上げたり責めたりするためのサイトではありません。数値は公的機関の公表資料から転記し、計算した値は注記します。誤りの指摘は各指標の「誤りを報告」（GitHubのIssue）か、Xの @arai_sarai_data まで。確認できたものは修正し、履歴はGitHubに残します。`;f.appendChild(p);})();
+if(/[?&]embed=1/.test(location.search))setTimeout(()=>{const d=D.find(x=>did(x)===location.hash.slice(1));if(d){
+  document.body.innerHTML=`<div class="ecard"><div class="meta">${CATS[d.c]}・${d.y}</div><h2></h2><div class="big ${d.side}">${d.ratio===Infinity?"全員男性":fmtR(d.ratio)}<small>${d.side==="f"?"女性の値が大きい":"男性の値が大きい"}</small></div><div class="vv"><span class="m">男性 <b>${fmtV(d.m,d)}</b></span><span class="f">女性 <b>${fmtV(d.f,d)}</b></span></div><p class="src"></p><a href="${pageURL()}#${did(d)}" target="_blank" rel="noopener">男女差データベースで見る →</a></div>`;
+  document.querySelector(".ecard h2").textContent=d.n; document.querySelector(".ecard .src").textContent="出典："+SRC[d.s][0]+(d.note?"（"+d.note+"）":"");}},0);
+
+
+// ===== 都道府県別 =====
+const PI=[{"k": "pa", "t": "都道府県議会議員に占める女性の割合", "g": "議会", "asof": "2025年12月31日現在", "src": "内閣府「女性の政治参画マップ」（2026年7月作成）。元資料は総務省「地方公共団体の議会の議員及び長の所属党派別人員調」", "u": "人", "inv": 0, "note": "", "nat": 14.7, "natN": 2599, "natW": 381, "rows": {"東京都": [127, 45, 35.4], "京都府": [58, 14, 24.1], "香川県": [40, 9, 22.5], "岡山県": [54, 12, 22.2], "鳥取県": [35, 7, 20.0], "鹿児島県": [50, 10, 20.0], "神奈川県": [100, 18, 18.0], "長野県": [56, 10, 17.9], "沖縄県": [46, 8, 17.4], "北海道": [98, 17, 17.3], "山口県": [47, 8, 17.0], "大阪府": [77, 13, 16.9], "栃木県": [49, 8, 16.3], "高知県": [37, 6, 16.2], "兵庫県": [82, 13, 15.9], "長崎県": [44, 7, 15.9], "宮城県": [58, 9, 15.5], "福岡県": [87, 13, 14.9], "静岡県": [68, 10, 14.7], "青森県": [48, 7, 14.6], "秋田県": [41, 6, 14.6], "滋賀県": [41, 6, 14.6], "山形県": [43, 6, 14.0], "埼玉県": [90, 12, 13.3], "千葉県": [90, 12, 13.3], "群馬県": [46, 6, 13.0], "三重県": [47, 6, 12.8], "島根県": [35, 4, 11.4], "岩手県": [46, 5, 10.9], "岐阜県": [46, 5, 10.9], "広島県": [64, 7, 10.9], "熊本県": [47, 5, 10.6], "福島県": [57, 6, 10.5], "富山県": [40, 4, 10.0], "奈良県": [40, 4, 10.0], "石川県": [41, 4, 9.8], "新潟県": [53, 5, 9.4], "愛媛県": [46, 4, 8.7], "宮崎県": [35, 3, 8.6], "茨城県": [62, 5, 8.1], "徳島県": [37, 3, 8.1], "佐賀県": [37, 3, 8.1], "和歌山県": [41, 3, 7.3], "愛知県": [98, 7, 7.1], "福井県": [36, 2, 5.6], "山梨県": [36, 2, 5.6], "大分県": [43, 2, 4.7]}}, {"k": "ci", "t": "市区議会議員に占める女性の割合", "g": "議会", "asof": "2025年12月31日現在", "src": "内閣府「女性の政治参画マップ」（2026年7月作成）。元資料は総務省「地方公共団体の議会の議員及び長の所属党派別人員調」", "u": "人", "inv": 0, "note": "東京都は資料上、女性524人＋男性966人に対し現員数1,491人。", "nat": 21.1, "natN": 18281, "natW": 3858, "rows": {"東京都": [1491, 524, 35.2], "埼玉県": [938, 267, 28.5], "神奈川県": [573, 151, 26.4], "大阪府": [777, 202, 26.0], "兵庫県": [679, 175, 25.8], "京都府": [357, 90, 25.2], "三重県": [284, 71, 25.0], "北海道": [690, 157, 22.8], "千葉県": [897, 200, 22.3], "愛知県": [914, 199, 21.8], "長野県": [393, 85, 21.6], "静岡県": [506, 108, 21.3], "愛媛県": [246, 51, 20.7], "和歌山県": [165, 34, 20.6], "滋賀県": [278, 57, 20.5], "宮崎県": [190, 39, 20.5], "奈良県": [217, 43, 19.8], "沖縄県": [280, 55, 19.6], "佐賀県": [208, 40, 19.2], "鳥取県": [89, 17, 19.1], "徳島県": [167, 31, 18.6], "栃木県": [321, 59, 18.4], "宮城県": [317, 58, 18.3], "福岡県": [624, 113, 18.1], "鹿児島県": [371, 67, 18.1], "広島県": [350, 63, 18.0], "岐阜県": [395, 70, 17.7], "香川県": [173, 30, 17.3], "青森県": [217, 37, 17.1], "高知県": [185, 31, 16.8], "茨城県": [643, 107, 16.6], "群馬県": [280, 46, 16.4], "山形県": [258, 42, 16.3], "新潟県": [434, 70, 16.1], "岡山県": [327, 52, 15.9], "岩手県": [310, 49, 15.8], "福井県": [180, 28, 15.6], "山梨県": [243, 37, 15.2], "石川県": [201, 30, 14.9], "秋田県": [267, 37, 13.9], "熊本県": [299, 41, 13.7], "大分県": [285, 39, 13.7], "島根県": [170, 23, 13.5], "山口県": [299, 40, 13.4], "富山県": [195, 26, 13.3], "福島県": [324, 39, 12.0], "長崎県": [274, 28, 10.2]}}, {"k": "to", "t": "町村議会議員に占める女性の割合", "g": "議会", "asof": "2025年12月31日現在", "src": "内閣府「女性の政治参画マップ」（2026年7月作成）。元資料は総務省「地方公共団体の議会の議員及び長の所属党派別人員調」", "u": "人", "inv": 0, "note": "町村議会の議員数は都道府県で大きく違い（北海道1,490人、大分県49人など）、少ない県は数人の差で割合が大きく動きます。", "nat": 14.9, "natN": 10403, "natW": 1548, "rows": {"大阪府": [107, 39, 36.4], "神奈川県": [179, 44, 24.6], "山口県": [65, 15, 23.1], "新潟県": [112, 25, 22.3], "埼玉県": [288, 63, 21.9], "長野県": [617, 133, 21.6], "千葉県": [218, 42, 19.3], "愛知県": [200, 36, 18.0], "東京都": [122, 21, 17.2], "兵庫県": [161, 27, 16.8], "香川県": [113, 19, 16.8], "奈良県": [249, 41, 16.5], "岩手県": [244, 40, 16.4], "徳島県": [184, 30, 16.3], "大分県": [49, 8, 16.3], "岐阜県": [197, 32, 16.2], "静岡県": [142, 23, 16.2], "岡山県": [125, 20, 16.0], "長崎県": [94, 15, 16.0], "群馬県": [263, 41, 15.6], "三重県": [174, 27, 15.5], "京都府": [129, 20, 15.5], "富山県": [53, 8, 15.1], "茨城県": [155, 23, 14.8], "宮城県": [281, 41, 14.6], "高知県": [233, 34, 14.6], "広島県": [114, 16, 14.0], "北海道": [1490, 206, 13.8], "鳥取県": [176, 24, 13.6], "福岡県": [386, 52, 13.5], "山形県": [239, 32, 13.4], "島根県": [120, 16, 13.3], "宮崎県": [181, 24, 13.3], "秋田県": [138, 18, 13.0], "栃木県": [139, 18, 12.9], "滋賀県": [71, 9, 12.7], "沖縄県": [343, 43, 12.5], "佐賀県": [121, 15, 12.4], "熊本県": [343, 40, 11.7], "福島県": [504, 56, 11.1], "福井県": [103, 11, 10.7], "和歌山県": [214, 23, 10.7], "石川県": [98, 10, 10.2], "鹿児島県": [271, 27, 10.0], "愛媛県": [112, 11, 9.8], "山梨県": [152, 10, 6.6], "青森県": [334, 20, 6.0]}}, {"k": "zero", "t": "女性議員がゼロの市区町村議会の割合", "g": "議会", "asof": "2025年12月31日現在", "src": "内閣府「女性の政治参画マップ」（2026年7月作成）。元資料は総務省「地方公共団体の議会の議員及び長の所属党派別人員調」", "u": "議会", "inv": 1, "note": "熊本県球磨村（改選中）を除く。", "nat": 11.5, "natN": 1740, "natW": 200, "rows": {"栃木県": [25, 0, 0.0], "埼玉県": [63, 0, 0.0], "千葉県": [54, 0, 0.0], "神奈川県": [33, 0, 0.0], "富山県": [15, 0, 0.0], "大阪府": [43, 0, 0.0], "広島県": [23, 0, 0.0], "山口県": [19, 0, 0.0], "香川県": [17, 0, 0.0], "宮城県": [35, 1, 2.9], "愛知県": [54, 2, 3.7], "岡山県": [27, 1, 3.7], "徳島県": [24, 1, 4.2], "茨城県": [44, 2, 4.5], "東京都": [62, 3, 4.8], "兵庫県": [41, 2, 4.9], "滋賀県": [19, 1, 5.3], "大分県": [18, 1, 5.6], "福井県": [17, 1, 5.9], "長野県": [77, 5, 6.5], "新潟県": [30, 2, 6.7], "三重県": [29, 2, 6.9], "岐阜県": [42, 3, 7.1], "秋田県": [25, 2, 8.0], "静岡県": [35, 3, 8.6], "岩手県": [33, 3, 9.1], "長崎県": [21, 2, 9.5], "石川県": [19, 2, 10.5], "山形県": [35, 4, 11.4], "熊本県": [44, 5, 11.4], "京都府": [26, 3, 11.5], "福岡県": [60, 7, 11.7], "和歌山県": [30, 4, 13.3], "鹿児島県": [43, 6, 14.0], "群馬県": [35, 5, 14.3], "佐賀県": [20, 3, 15.0], "鳥取県": [19, 3, 15.8], "沖縄県": [41, 7, 17.1], "愛媛県": [20, 4, 20.0], "奈良県": [39, 9, 23.1], "宮崎県": [26, 6, 23.1], "高知県": [34, 8, 23.5], "福島県": [59, 14, 23.7], "北海道": [179, 45, 25.1], "島根県": [19, 5, 26.3], "山梨県": [27, 9, 33.3], "青森県": [40, 14, 35.0]}}, {"k": "shp", "t": "都道府県の審議会等委員に占める女性の割合", "g": "行政", "asof": "原則2025年4月1日時点", "src": "内閣府「都道府県別全国女性の参画マップ」（2026年7月作成）。元資料は内閣府「地方公共団体における男女共同参画社会の形成又は女性に関する施策の推進状況」（2025年度）", "u": "人", "inv": 0, "note": "", "nat": 35.4, "natN": 41204, "natW": 14571, "rows": {"徳島県": [662, 317, 47.9], "埼玉県": [1034, 479, 46.3], "茨城県": [892, 412, 46.2], "島根県": [739, 325, 44.0], "鳥取県": [439, 189, 43.1], "東京都": [1920, 815, 42.4], "滋賀県": [689, 292, 42.4], "岐阜県": [822, 338, 41.1], "大分県": [685, 279, 40.7], "佐賀県": [674, 271, 40.2], "石川県": [716, 287, 40.1], "鹿児島県": [931, 369, 39.6], "群馬県": [710, 277, 39.0], "福井県": [645, 248, 38.4], "長野県": [847, 319, 37.7], "福島県": [859, 323, 37.6], "栃木県": [681, 250, 36.7], "沖縄県": [680, 248, 36.5], "山形県": [676, 241, 35.7], "愛知県": [1232, 434, 35.2], "香川県": [643, 225, 35.0], "新潟県": [927, 321, 34.6], "宮崎県": [615, 213, 34.6], "長崎県": [815, 281, 34.5], "北海道": [1210, 409, 33.8], "京都府": [909, 300, 33.0], "静岡県": [901, 296, 32.9], "熊本県": [797, 262, 32.9], "千葉県": [1107, 363, 32.8], "岡山県": [796, 260, 32.7], "愛媛県": [739, 242, 32.7], "大阪府": [2771, 898, 32.4], "奈良県": [646, 209, 32.4], "和歌山県": [742, 240, 32.3], "岩手県": [798, 256, 32.1], "福岡県": [1036, 333, 32.1], "宮城県": [849, 270, 31.8], "高知県": [710, 225, 31.7], "富山県": [826, 256, 31.0], "神奈川県": [1274, 393, 30.8], "三重県": [795, 245, 30.8], "広島県": [912, 279, 30.6], "山口県": [708, 216, 30.5], "兵庫県": [1099, 322, 29.3], "青森県": [729, 213, 29.2], "山梨県": [591, 162, 27.4], "秋田県": [726, 169, 23.3]}}, {"k": "shc", "t": "市区町村の審議会等委員に占める女性の割合", "g": "行政", "asof": "原則2025年4月1日時点", "src": "内閣府「都道府県別全国女性の参画マップ」（2026年7月作成）。元資料は内閣府「地方公共団体における男女共同参画社会の形成又は女性に関する施策の推進状況」（2025年度）", "u": "人", "inv": 0, "note": "", "nat": 29.6, "natN": 589747, "natW": 174364, "rows": {"鳥取県": [4213, 1526, 36.2], "福岡県": [20957, 7446, 35.5], "滋賀県": [9693, 3343, 34.5], "神奈川県": [19436, 6491, 33.4], "岡山県": [11835, 3892, 32.9], "沖縄県": [6056, 1960, 32.4], "兵庫県": [18235, 5892, 32.3], "京都府": [9889, 3150, 31.9], "大阪府": [23795, 7547, 31.7], "東京都": [30598, 9585, 31.3], "宮城県": [10896, 3400, 31.2], "埼玉県": [29218, 9043, 31.0], "石川県": [5405, 1668, 30.9], "高知県": [7022, 2160, 30.8], "山口県": [7429, 2278, 30.7], "佐賀県": [5244, 1610, 30.7], "香川県": [5859, 1789, 30.5], "福井県": [6134, 1859, 30.3], "静岡県": [16638, 5041, 30.3], "愛知県": [24413, 7402, 30.3], "栃木県": [10531, 3182, 30.2], "愛媛県": [10923, 3271, 29.9], "大分県": [7968, 2376, 29.8], "新潟県": [12117, 3586, 29.6], "岐阜県": [15082, 4437, 29.4], "島根県": [6811, 1986, 29.2], "徳島県": [7089, 2067, 29.2], "長野県": [19815, 5750, 29.0], "茨城県": [17529, 5046, 28.8], "岩手県": [9285, 2661, 28.7], "広島県": [9533, 2737, 28.7], "千葉県": [22080, 6291, 28.5], "和歌山県": [8413, 2397, 28.5], "三重県": [9939, 2822, 28.4], "奈良県": [8673, 2381, 27.5], "青森県": [8442, 2258, 26.7], "山形県": [8600, 2287, 26.6], "秋田県": [7357, 1944, 26.4], "福島県": [12865, 3391, 26.4], "宮崎県": [6382, 1657, 26.0], "熊本県": [14887, 3854, 25.9], "山梨県": [8021, 2071, 25.8], "鹿児島県": [12692, 3254, 25.6], "北海道": [35796, 9048, 25.3], "富山県": [5037, 1276, 25.3], "長崎県": [9698, 2452, 25.3], "群馬県": [11217, 2800, 25.0]}}, {"k": "kan", "t": "都道府県職員の管理職（課長相当職以上）に占める女性の割合", "g": "行政", "asof": "原則2025年4月1日時点", "src": "内閣府「都道府県別全国女性の参画マップ」（2026年7月作成）。元資料は内閣府「地方公共団体における男女共同参画社会の形成又は女性に関する施策の推進状況」（2025年度）", "u": "人", "inv": 0, "note": "総数は本庁・支庁、地方事務局の合計。", "nat": 15.2, "natN": 37711, "natW": 5740, "rows": {"鳥取県": [608, 162, 26.6], "福井県": [643, 142, 22.1], "徳島県": [553, 120, 21.7], "富山県": [776, 162, 20.9], "福岡県": [758, 158, 20.8], "岐阜県": [1001, 207, 20.7], "広島県": [450, 93, 20.7], "山形県": [644, 131, 20.3], "沖縄県": [580, 112, 19.3], "高知県": [398, 74, 18.6], "島根県": [744, 133, 17.9], "茨城県": [774, 138, 17.8], "長崎県": [578, 102, 17.6], "神奈川県": [1109, 193, 17.4], "兵庫県": [786, 137, 17.4], "京都府": [681, 115, 16.9], "群馬県": [963, 162, 16.8], "山梨県": [717, 117, 16.3], "香川県": [430, 70, 16.3], "東京都": [3900, 621, 15.9], "佐賀県": [450, 70, 15.6], "奈良県": [453, 69, 15.2], "滋賀県": [609, 92, 15.1], "岡山県": [898, 135, 15.0], "静岡県": [1079, 154, 14.3], "秋田県": [360, 51, 14.2], "愛知県": [1573, 221, 14.0], "鹿児島県": [609, 85, 14.0], "石川県": [795, 110, 13.8], "長野県": [808, 110, 13.6], "三重県": [816, 110, 13.5], "青森県": [679, 90, 13.3], "栃木県": [535, 71, 13.3], "新潟県": [887, 117, 13.2], "埼玉県": [1186, 151, 12.7], "和歌山県": [625, 78, 12.5], "熊本県": [572, 70, 12.2], "山口県": [631, 76, 12.0], "愛媛県": [514, 59, 11.5], "福島県": [997, 111, 11.1], "岩手県": [738, 79, 10.7], "宮城県": [858, 92, 10.7], "大分県": [616, 64, 10.4], "大阪府": [901, 92, 10.2], "千葉県": [773, 76, 9.8], "宮崎県": [491, 48, 9.8], "北海道": [1165, 110, 9.4]}}, {"k": "sai", "t": "都道府県職員の採用者（大卒程度の試験）に占める女性の割合", "g": "行政", "asof": "2024年4月〜2025年3月の採用", "src": "内閣府「都道府県別全国女性の参画マップ」（2026年7月作成）。元資料は内閣府「地方公共団体における男女共同参画社会の形成又は女性に関する施策の推進状況」（2025年度）", "u": "人", "inv": 0, "note": "", "nat": 38.9, "natN": 16240, "natW": 6315, "rows": {"鳥取県": [214, 107, 50.0], "京都府": [201, 100, 49.8], "和歌山県": [189, 88, 46.6], "長崎県": [241, 111, 46.1], "高知県": [211, 97, 46.0], "秋田県": [142, 65, 45.8], "青森県": [291, 132, 45.4], "大分県": [237, 106, 44.7], "香川県": [119, 53, 44.5], "岡山県": [180, 79, 43.9], "熊本県": [208, 90, 43.3], "福井県": [204, 88, 43.1], "愛媛県": [237, 102, 43.0], "福岡県": [374, 160, 42.8], "新潟県": [293, 124, 42.3], "島根県": [196, 83, 42.3], "兵庫県": [687, 290, 42.2], "山口県": [196, 82, 41.8], "三重県": [223, 93, 41.7], "広島県": [326, 136, 41.7], "鹿児島県": [183, 76, 41.5], "群馬県": [174, 72, 41.4], "奈良県": [261, 108, 41.4], "徳島県": [203, 83, 40.9], "茨城県": [431, 175, 40.6], "東京都": [2183, 884, 40.5], "富山県": [187, 75, 40.1], "長野県": [210, 83, 39.5], "沖縄県": [230, 89, 38.7], "宮崎県": [260, 100, 38.5], "愛知県": [652, 249, 38.2], "静岡県": [359, 136, 37.9], "神奈川県": [675, 251, 37.2], "岐阜県": [293, 109, 37.2], "石川県": [205, 76, 37.1], "栃木県": [245, 89, 36.3], "滋賀県": [299, 107, 35.8], "山梨県": [177, 63, 35.6], "佐賀県": [171, 59, 34.5], "大阪府": [905, 307, 33.9], "山形県": [142, 48, 33.8], "岩手県": [340, 111, 32.6], "千葉県": [596, 194, 32.6], "宮城県": [154, 50, 32.5], "埼玉県": [634, 197, 31.1], "福島県": [380, 117, 30.8], "北海道": [722, 221, 30.6]}}, {"k": "jic", "t": "自治会長に占める女性の割合", "g": "地域", "asof": "原則2025年7月1日時点", "src": "内閣府「都道府県別全国女性の参画マップ」（2026年7月作成）。元資料は内閣府「地方公共団体における男女共同参画社会の形成又は女性に関する施策の推進状況」（2025年度）", "u": "人", "inv": 0, "note": "", "nat": 7.8, "natN": 239459, "natW": 18629, "rows": {"大阪府": [7291, 1445, 19.8], "沖縄県": [1022, 153, 15.0], "東京都": [8125, 1206, 14.8], "愛知県": [11931, 1650, 13.8], "徳島県": [3759, 516, 13.7], "高知県": [3554, 488, 13.7], "香川県": [6037, 778, 12.9], "福岡県": [7707, 918, 11.9], "山口県": [7058, 800, 11.3], "神奈川県": [6819, 759, 11.1], "奈良県": [4276, 449, 10.5], "京都府": [2218, 227, 10.2], "和歌山県": [3569, 336, 9.4], "千葉県": [8809, 772, 8.8], "岡山県": [6562, 554, 8.4], "兵庫県": [6189, 488, 7.9], "広島県": [3595, 278, 7.7], "鹿児島県": [6711, 495, 7.4], "埼玉県": [6892, 460, 6.7], "茨城県": [7675, 502, 6.5], "宮城県": [4508, 290, 6.4], "島根県": [5583, 349, 6.3], "長崎県": [4265, 265, 6.2], "愛媛県": [2444, 149, 6.1], "北海道": [14140, 798, 5.6], "青森県": [3456, 187, 5.4], "滋賀県": [3351, 180, 5.4], "宮崎県": [2481, 135, 5.4], "岐阜県": [6872, 359, 5.2], "三重県": [5068, 262, 5.2], "鳥取県": [2758, 137, 5.0], "岩手県": [2779, 135, 4.9], "新潟県": [7939, 371, 4.7], "石川県": [4042, 164, 4.1], "山梨県": [2110, 82, 3.9], "福島県": [6106, 232, 3.8], "栃木県": [3832, 144, 3.8], "熊本県": [4633, 175, 3.8], "大分県": [3430, 130, 3.8], "富山県": [3407, 124, 3.6], "秋田県": [4572, 156, 3.4], "福井県": [3600, 115, 3.2], "佐賀県": [2388, 69, 2.9], "長野県": [4029, 102, 2.5], "静岡県": [4769, 117, 2.5], "山形県": [4678, 97, 2.1], "群馬県": [2420, 31, 1.3]}}, {"k": "bou", "t": "都道府県防災会議の委員に占める女性の割合", "g": "地域", "asof": "原則2025年4月1日時点", "src": "内閣府「都道府県別全国女性の参画マップ」（2026年7月作成）。元資料は内閣府「地方公共団体における男女共同参画社会の形成又は女性に関する施策の推進状況」（2025年度）", "u": "人", "inv": 0, "note": "山梨県は調査時点で委員未発令（条例改正後に任命）のため除外。", "nat": 26.1, "natN": 3011, "natW": 785, "rows": {"滋賀県": [77, 38, 49.4], "茨城県": [68, 33, 48.5], "福井県": [54, 26, 48.1], "徳島県": [81, 38, 46.9], "島根県": [72, 31, 43.1], "埼玉県": [77, 32, 41.6], "福島県": [75, 31, 41.3], "鳥取県": [69, 28, 40.6], "大分県": [61, 23, 37.7], "熊本県": [72, 23, 31.9], "鹿児島県": [57, 18, 31.6], "東京都": [91, 28, 30.8], "岡山県": [65, 20, 30.8], "佐賀県": [72, 21, 29.2], "宮城県": [60, 17, 28.3], "福岡県": [61, 17, 27.9], "広島県": [72, 19, 26.4], "兵庫県": [59, 15, 25.4], "沖縄県": [56, 14, 25.0], "岐阜県": [61, 15, 24.6], "群馬県": [54, 13, 24.1], "北海道": [69, 16, 23.2], "青森県": [63, 14, 22.2], "香川県": [61, 13, 21.3], "三重県": [66, 13, 19.7], "京都府": [66, 13, 19.7], "岩手県": [77, 15, 19.5], "愛知県": [72, 14, 19.4], "神奈川県": [57, 11, 19.3], "長野県": [83, 16, 19.3], "栃木県": [53, 10, 18.9], "千葉県": [53, 10, 18.9], "新潟県": [75, 14, 18.7], "石川県": [71, 13, 18.3], "和歌山県": [56, 10, 17.9], "静岡県": [62, 11, 17.7], "富山県": [68, 12, 17.6], "長崎県": [68, 12, 17.6], "山口県": [60, 10, 16.7], "大阪府": [63, 10, 15.9], "高知県": [60, 9, 15.0], "秋田県": [55, 8, 14.5], "山形県": [62, 9, 14.5], "宮崎県": [55, 8, 14.5], "奈良県": [61, 8, 13.1], "愛媛県": [61, 6, 9.8]}}, {"k": "mgr", "t": "管理的職業従事者（会社役員・管理職・管理的公務員など）に占める女性の割合", "g": "仕事", "asof": "2020年国勢調査", "src": "内閣府「都道府県別全国女性の参画マップ」（2026年7月作成）。元資料は総務省「令和2年国勢調査（就業状態等基本集計）」", "u": "人", "inv": 0, "note": "国勢調査は5年ごと。", "nat": 15.7, "natN": 1170866, "natW": 183449, "rows": {"徳島県": [6730, 1317, 19.6], "青森県": [11380, 2043, 18.0], "高知県": [6368, 1149, 18.0], "東京都": [159472, 28517, 17.9], "京都府": [22640, 4018, 17.7], "福岡県": [46660, 8276, 17.7], "熊本県": [16188, 2846, 17.6], "大阪府": [74021, 12615, 17.0], "鳥取県": [5740, 978, 17.0], "和歌山県": [8307, 1389, 16.7], "岡山県": [17196, 2869, 16.7], "兵庫県": [48418, 7949, 16.4], "香川県": [8923, 1467, 16.4], "愛媛県": [12135, 1964, 16.2], "佐賀県": [7634, 1234, 16.2], "長崎県": [11399, 1850, 16.2], "奈良県": [12939, 2080, 16.1], "大分県": [10652, 1717, 16.1], "沖縄県": [12080, 1930, 16.0], "宮城県": [23098, 3639, 15.8], "広島県": [25945, 4103, 15.8], "福島県": [19079, 3001, 15.7], "鹿児島県": [13773, 2168, 15.7], "岩手県": [13533, 2106, 15.6], "山口県": [11857, 1850, 15.6], "宮崎県": [10167, 1577, 15.5], "三重県": [14203, 2186, 15.4], "山梨県": [8554, 1301, 15.2], "愛知県": [62035, 9373, 15.1], "茨城県": [22716, 3394, 14.9], "栃木県": [16827, 2514, 14.9], "群馬県": [17701, 2646, 14.9], "神奈川県": [79671, 11612, 14.6], "島根県": [7327, 1072, 14.6], "山形県": [12359, 1792, 14.5], "北海道": [52873, 7624, 14.4], "滋賀県": [11313, 1630, 14.4], "石川県": [11164, 1595, 14.3], "静岡県": [34519, 4879, 14.1], "千葉県": [51976, 7101, 13.7], "福井県": [8931, 1223, 13.7], "秋田県": [9982, 1350, 13.5], "埼玉県": [57738, 7773, 13.5], "富山県": [10785, 1434, 13.3], "岐阜県": [19039, 2514, 13.2], "新潟県": [23091, 3028, 13.1], "長野県": [21728, 2756, 12.7]}}];
+const PORDER=["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"];
+let pk=0;
+function pList(k){return Object.entries(k.rows).map(([p,v])=>[p,v[0],v[1],v[2]]).sort((a,b)=>k.inv?(a[3]-b[3]||b[1]-a[1]):(b[3]-a[3]||b[1]-a[1]));}
+function pRank(L,x,k){return 1+L.filter(y=>k.inv?y[3]<x[3]:y[3]>x[3]).length;}
+function prefRender(){
+  const k=PI[pk],L=pList(k),mx=Math.max(...L.map(x=>x[3]))||1,el=document.getElementById("pbars");el.innerHTML="";
+  L.forEach(x=>{const r=document.createElement("div");r.className="hb pb"+((k.inv?x[3]<=k.nat:x[3]>=k.nat)?" up":"");
+    r.innerHTML=`<span>${pRank(L,x,k)}. ${x[0]}</span><div><div class="t" style="width:${x[3]/mx*100}%"></div></div><span class="v">${x[3].toFixed(1)}%</span>`;
+    r.title=`${x[1].toLocaleString()}${k.u}中${x[2].toLocaleString()}`;el.appendChild(r);});
+  const top=L[0],bot=L[L.length-1];
+  document.getElementById("psum").innerHTML=`<b>${k.t}</b>（${k.asof}）<br>全国 <b>${k.nat}%</b>（${k.natN.toLocaleString()}${k.u}中${k.natW.toLocaleString()}${k.u}）。`+
+    (k.inv?`ゼロの議会が最も多い<b>${bot[0]} ${bot[3].toFixed(1)}%</b>（${bot[1]}議会中${bot[2]}）。ゼロの議会が1つもない都道府県は<b>${L.filter(x=>x[2]===0).length}</b>。`:
+    `最も高い<b>${top[0]} ${top[3].toFixed(1)}%</b>と最も低い<b>${bot[0]} ${bot[3].toFixed(1)}%</b>で<b>${bot[3]>0?(top[3]/bot[3]).toFixed(1)+"倍":"差は"+(top[3]-bot[3]).toFixed(1)+"ポイント"}</b>。`)+
+    (k.note?`<br><span class="sub">${k.note}</span>`:"");
+  document.getElementById("psrc").textContent="出典："+k.src+"。割合は資料の表記（小数第2位を四捨五入）。並びは割合の順"+(k.inv?"（少ない順）":"")+"、同率は同順位。";
+  document.querySelectorAll("#pctl button").forEach(b=>b.classList.toggle("on",+b.dataset.k===pk));
+}
+document.getElementById("pctl").innerHTML=PI.map((k,i)=>`<button type="button" data-k="${i}">${k.t.replace(/に占める女性の割合$/,"").replace(/の割合$/,"").replace(/（.*?）/,"")}</button>`).join("");
+document.querySelectorAll("#pctl button").forEach(b=>b.onclick=()=>{pk=+b.dataset.k;prefRender();});
+prefRender();
+(function(){const s=document.getElementById("pmy");PORDER.forEach(p=>{const o=document.createElement("option");o.textContent=p;s.appendChild(o);});
+  s.onchange=()=>{const p=s.value,el=document.getElementById("pprof");if(!p){el.innerHTML="";return;}
+    el.innerHTML=`<table class="ptab"><thead><tr><th>指標</th><th>${p}</th><th>全国</th><th>順位</th></tr></thead><tbody>`+PI.map(k=>{const L=pList(k),x=L.find(y=>y[0]===p);
+      if(!x)return `<tr><td>${k.t}</td><td colspan="3">データなし（${k.note||""}）</td></tr>`;
+      const rk=pRank(L,x,k),good=k.inv?x[3]<=k.nat:x[3]>=k.nat;
+      return `<tr><td>${k.t}<small>（${k.asof}）</small></td><td class="${good?"pg":"pb2"}">${x[3].toFixed(1)}%</td><td>${k.nat}%</td><td><b>${rk}</b>/${L.length}位</td></tr>`;}).join("")+`</tbody></table><p class="sub">順位は女性の割合が高い順（「女性議員ゼロの議会」だけは少ない順）。色は全国より女性の割合が高い（ゼロの議会は少ない）ものを赤系、低い（多い）ものを灰色で表示。</p>`;};})();
+document.getElementById("pcsv").onclick=()=>{const rows=[["都道府県"].concat(PI.flatMap(k=>[k.t+" 総数",k.t+" 女性",k.t+" 割合%"]))];
+  PORDER.forEach(p=>rows.push([p].concat(PI.flatMap(k=>k.rows[p]?k.rows[p]:["","",""]))));
+  copy(rows.map(r=>r.map(v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(",")).join("\n"),true);};
+document.getElementById("ppng").onclick=()=>{const k=PI[pk],L=pList(k),W=1080,H=1080,cv=document.createElement("canvas"),x=cv.getContext("2d"),F='"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif';
+  cv.width=W;cv.height=H;x.fillStyle="#fbf8f2";x.fillRect(0,0,W,H);x.fillStyle="#222";x.font="700 40px "+F;
+  let y=90;(function(t){let l="";for(const c of t){if(x.measureText(l+c).width>W-120&&l){x.fillText(l,60,y);y+=52;l=c;}else l+=c;}x.fillText(l,60,y);})(k.t);
+  x.font="500 26px "+F;x.fillStyle="#555";x.fillText("全国 "+k.nat+"%（"+k.asof+"）",60,y+46);
+  const rows=L.slice(0,5).concat([null]).concat(L.slice(-5)),mx=Math.max(...L.map(z=>z[3]))||1,top=y+80;
+  rows.forEach((r,i)=>{const yy=top+i*64;if(!r){x.fillStyle="#999";x.font="700 30px "+F;x.fillText("⋮",80,yy+38);return;}
+    const rk=pRank(L,r,k);x.fillStyle="#222";x.font="700 30px "+F;x.fillText(rk+"位 "+r[0],60,yy+38);
+    x.fillStyle=i<5?"#c2185b":"#7a8a99";x.fillRect(330,yy+10,(W-560)*r[3]/mx,40);x.fillStyle="#222";x.fillText(r[3].toFixed(1)+"%",330+(W-560)*r[3]/mx+14,yy+41);});
+  x.fillStyle="#555";x.font="400 19px "+F;x.fillText(("出典："+k.src.split("。")[0]),60,H-80);
+  x.fillStyle="#222";x.fillRect(0,H-56,W,56);x.fillStyle="#fff";x.font="600 22px "+F;x.fillText("男女差データベース",60,H-20);const u="arai-sarai-data.github.io/danjo-sa";x.fillText(u,W-60-x.measureText(u).width,H-20);
+  cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="danjo-pref-"+k.k+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);});};
+
 // CSV
 document.getElementById("csv").addEventListener("click",()=>{
   const rows=[["分野","指標","男性","女性","単位","倍率","値が大きい側","年","出典","URL","注記"]];
@@ -462,5 +580,7 @@ hbars("ggibars",[["アイスランド",.930],["英国",.842],["ドイツ",.817],
 hbars("wagebars",[["韓国",29.0],["日本",20.7,1],["米国",17.3],["OECD平均（約10%）",10]],30,1,"%");
 hbars("parlbars",[["参議院（日本）",30.0,1],["世界平均",27.5],["衆議院（日本）",14.6,1]],50,1,"%");
 </script>
+<script src="aswk-footer.js" defer></script>
+<script src="i18n-kit.js" defer></script>
 </body>
 </html>
